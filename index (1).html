@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amaterra • Frutas Liofilizadas de Bolivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .product-card, .vote-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover, .vote-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #166534;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after { width: 100%; }
+
+        .vote-bar {
+            height: 8px;
+            background: linear-gradient(to right, #10b981, #34d399);
+            border-radius: 9999px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *:before, *:after { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-700 rounded-2xl flex items-center justify-center text-white text-2xl">❄️</div>
+                <span class="heading-font text-3xl font-bold tracking-tight text-emerald-800">Amaterra</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-lg">
+                <a href="#inicio" class="nav-link font-medium hover:text-emerald-700">Inicio</a>
+                <a href="#nosotros" class="nav-link font-medium hover:text-emerald-700">Nosotros</a>
+                <a href="#productos" class="nav-link font-medium hover:text-emerald-700">Productos</a>
+                <a href="#votacion" class="nav-link font-medium hover:text-emerald-700">¡Vota!</a>
+                <a href="#innovacion" class="nav-link font-medium hover:text-emerald-700">Innovación</a>
+                <a href="#futuro" class="nav-link font-medium hover:text-emerald-700">Futuro</a>
+            </div>
+
+            <a href="#contacto" class="bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-3 rounded-2xl font-semibold flex items-center gap-2 transition-all">
+                <i class="fas fa-leaf"></i> Contactar
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-bg h-screen flex items-center text-white pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center h-full">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl text-sm font-medium">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                    Desde los Andes de Bolivia al mundo
+                </div>
+
+                <h1 class="heading-font text-7xl md:text-8xl font-bold leading-none tracking-tighter">
+                    FRUTAS<br>
+                    <span class="text-emerald-300">LIOFILIZADAS</span><br>
+                    QUE INSPIRAN
+                </h1>
+
+                <p class="text-2xl text-white/90 max-w-lg">
+                    Conservamos lo mejor de la naturaleza boliviana con un futuro de crecimiento ilimitado.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#productos" class="inline-flex items-center bg-white text-emerald-900 hover:bg-emerald-100 px-10 py-5 rounded-3xl text-xl font-semibold transition-all shadow-xl">
+                        Descubre nuestros productos →
+                    </a>
+                    <a href="#votacion" class="inline-flex items-center border-2 border-white hover:bg-white/10 px-8 py-5 rounded-3xl text-xl font-medium transition-all">
+                        Vota por el próximo sabor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="py-28 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-emerald-700 font-semibold uppercase tracking-widest text-sm">Nosotros</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 mb-8 text-emerald-950">Del campo boliviano,<br>directo a tu mesa</h2>
+                <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                    En Amaterra trabajamos con productores locales de los valles y la Amazonía boliviana para transformar frutas frescas en snacks liofilizados que conservan el 97% de sus nutrientes, su color y su sabor original.
+                </p>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    La liofilización deshidrata la fruta en frío y al vacío: sin azúcares añadidos, sin conservantes y con una vida útil de hasta 2 años.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl p-8 shadow-lg text-center">
+                    <div class="text-5xl mb-3">🌱</div>
+                    <p class="heading-font text-4xl font-bold text-emerald-800">100%</p>
+                    <p class="text-gray-500 mt-1">Fruta natural</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg text-center">
+                    <div class="text-5xl mb-3">🧊</div>
+                    <p class="heading-font text-4xl font-bold text-emerald-800">97%</p>
+                    <p class="text-gray-500 mt-1">Nutrientes conservados</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg text-center">
+                    <div class="text-5xl mb-3">🤝</div>
+                    <p class="heading-font text-4xl font-bold text-emerald-800">+30</p>
+                    <p class="text-gray-500 mt-1">Familias productoras</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg text-center">
+                    <div class="text-5xl mb-3">📦</div>
+                    <p class="heading-font text-4xl font-bold text-emerald-800">2 años</p>
+                    <p class="text-gray-500 mt-1">Vida útil sin conservantes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-emerald-700 font-semibold uppercase tracking-widest text-sm">Productos</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 text-emerald-950">Nuestra línea actual</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-xl border border-emerald-100">
+                    <div class="h-56 flex items-center justify-center text-8xl bg-gradient-to-br from-red-50 to-white">🍓</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Frutilla Liofilizada</h3>
+                        <p class="text-gray-500 mb-6">Crujiente, intensa y dulce. Ideal para snacks, repostería y desayunos.</p>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 px-4 py-2 rounded-2xl text-sm font-semibold">Bolsa 30 g</span>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-xl border border-emerald-100">
+                    <div class="h-56 flex items-center justify-center text-8xl bg-gradient-to-br from-yellow-50 to-white">🍌</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Banana de los Yungas</h3>
+                        <p class="text-gray-500 mb-6">Energía natural en cada rodaja. Perfecta para deportistas y niños.</p>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 px-4 py-2 rounded-2xl text-sm font-semibold">Bolsa 40 g</span>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-xl border border-emerald-100">
+                    <div class="h-56 flex items-center justify-center text-8xl bg-gradient-to-br from-orange-50 to-white">🥭</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Mango Amazónico</h3>
+                        <p class="text-gray-500 mb-6">Trozos de mango maduro con todo su aroma tropical concentrado.</p>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 px-4 py-2 rounded-2xl text-sm font-semibold">Bolsa 35 g</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Votación -->
+    <section id="votacion" class="py-28 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-emerald-700 font-semibold uppercase tracking-widest text-sm">Tu opinión cuenta</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 text-emerald-950">¡Vota por el próximo sabor!</h2>
+                <p class="text-xl text-gray-600 mt-6 max-w-2xl mx-auto">
+                    Estamos eligiendo el siguiente producto de la línea Amaterra. Total de votos: <span id="totalVotes" class="font-bold text-emerald-700">0</span>
+                </p>
+            </div>
+
+            <div id="voteContainer" class="grid md:grid-cols-3 gap-10"></div>
+
+            <div class="text-center mt-12">
+                <button onclick="resetVotes()" class="text-emerald-700 hover:text-emerald-900 font-medium underline underline-offset-4">
+                    Reiniciar votos (demo)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovación -->
+    <section id="innovacion" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="bg-emerald-900 text-white rounded-3xl p-12 space-y-8">
+                <div class="text-6xl">❄️</div>
+                <h3 class="heading-font text-4xl font-bold">¿Qué es la liofilización?</h3>
+                <p class="text-emerald-100 text-lg leading-relaxed">
+                    Es una tecnología de deshidratación en frío: congelamos la fruta a -40 °C y, mediante vacío, el agua pasa directamente de hielo a vapor (sublimación). Así la fruta conserva su estructura, color, aroma y nutrientes casi intactos.
+                </p>
+                <ul class="space-y-4 text-lg">
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-300"></i> Sin azúcares añadidos</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-300"></i> Sin conservantes ni colorantes</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-300"></i> Textura crujiente única</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-300"></i> Liviana: pesa hasta 90% menos</li>
+                </ul>
+            </div>
+            <div>
+                <span class="text-emerald-700 font-semibold uppercase tracking-widest text-sm">Innovación</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 mb-8 text-emerald-950">Tecnología que respeta la fruta</h2>
+                <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                    Nuestro proceso une la tradición agrícola boliviana con tecnología de punta. Cada lote pasa por control de calidad para garantizar crocancia, sabor y seguridad alimentaria.
+                </p>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Además, la liofilización reduce drásticamente el desperdicio de fruta de temporada, dándole valor a cosechas que antes se perdían.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Futuro -->
+    <section id="futuro" class="py-28 bg-emerald-950 text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-emerald-300 font-semibold uppercase tracking-widest text-sm">Visión</span>
+            <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 mb-16">Nuestro futuro</h2>
+            <div class="grid md:grid-cols-3 gap-10 text-left">
+                <div class="bg-emerald-900/60 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">🌎</div>
+                    <h3 class="text-2xl font-semibold mb-3">Exportación</h3>
+                    <p class="text-emerald-100">Llevar las frutas exóticas de Bolivia a mercados de Sudamérica, Norteamérica y Europa.</p>
+                </div>
+                <div class="bg-emerald-900/60 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">🧪</div>
+                    <h3 class="text-2xl font-semibold mb-3">Nuevas líneas</h3>
+                    <p class="text-emerald-100">Polvos de fruta para batidos, mixes para repostería y snacks funcionales con superalimentos andinos.</p>
+                </div>
+                <div class="bg-emerald-900/60 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">♻️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Sostenibilidad</h3>
+                    <p class="text-emerald-100">Empaques compostables y comercio justo con cada familia productora de nuestra cadena.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-28 bg-emerald-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-emerald-700 font-semibold uppercase tracking-widest text-sm">Contacto</span>
+                <h2 class="heading-font text-5xl md:text-6xl font-bold mt-4 text-emerald-950">Hablemos</h2>
+                <p class="text-xl text-gray-600 mt-6">¿Distribución, alianzas o pedidos al por mayor? Escríbenos.</p>
+            </div>
+            <form onsubmit="handleSubmit(event)" class="bg-white rounded-3xl shadow-xl p-10 space-y-6">
+                <div>
+                    <label for="nombre" class="block font-medium mb-2">Nombre</label>
+                    <input id="nombre" type="text" required class="w-full border border-emerald-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Tu nombre">
+                </div>
+                <div>
+                    <label for="email" class="block font-medium mb-2">Correo electrónico</label>
+                    <input id="email" type="email" required class="w-full border border-emerald-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="tu@correo.com">
+                </div>
+                <div>
+                    <label for="mensaje" class="block font-medium mb-2">Mensaje</label>
+                    <textarea id="mensaje" rows="4" required class="w-full border border-emerald-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-5 rounded-2xl text-lg font-semibold transition-all">
+                    Enviar mensaje
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-emerald-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+            <div class="flex items-center justify-center gap-3">
+                <div class="w-10 h-10 bg-emerald-700 rounded-2xl flex items-center justify-center text-2xl">❄️</div>
+                <span class="heading-font text-3xl font-bold">Amaterra</span>
+            </div>
+            <p class="text-emerald-300">© 2026 Amaterra SRL • Hecho con orgullo en Bolivia 🌱❄️</p>
+        </div>
+    </footer>
+
+    <script>
+        let votes = { chirimoya: 124, maracuya: 98, guanabana: 67 };
+        const flavors = [
+            { id: "chirimoya", name: "Chirimoya Boliviana", emoji: "🍈", desc: "Crema natural • Dulce exótica" },
+            { id: "maracuya", name: "Maracuyá Amazónico", emoji: "🥭", desc: "Ácido • Energizante • Tropical" },
+            { id: "guanabana", name: "Guanábana del Oriente", emoji: "🍍", desc: "Suave • Refrescante • Premium" }
+        ];
+
+        function renderVotes() {
+            const container = document.getElementById('voteContainer');
+            container.innerHTML = '';
+            let total = Object.values(votes).reduce((a, b) => a + b, 0);
+
+            flavors.forEach(flavor => {
+                const percentage = total > 0 ? Math.round((votes[flavor.id] / total) * 100) : 0;
+                container.innerHTML += `
+                    <div class="vote-card bg-white rounded-3xl overflow-hidden shadow-xl border border-emerald-100">
+                        <div class="h-52 flex items-center justify-center text-8xl bg-gradient-to-br from-emerald-50 to-white">${flavor.emoji}</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-semibold mb-1">${flavor.name}</h3>
+                            <p class="text-emerald-600 text-sm">${flavor.desc}</p>
+                            <div class="mt-6 mb-2 flex justify-between text-sm">
+                                <span>${votes[flavor.id]} votos</span>
+                                <span>${percentage}%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="vote-bar" style="width: ${percentage}%"></div>
+                            </div>
+                            <button onclick="vote('${flavor.id}')" class="mt-8 w-full bg-emerald-700 hover:bg-emerald-800 text-white py-4 rounded-2xl font-semibold transition-all">
+                                VOTAR POR ESTE SABOR
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('totalVotes').textContent = total;
+        }
+
+        function vote(flavorId) {
+            votes[flavorId]++;
+            renderVotes();
+        }
+
+        function resetVotes() {
+            if (confirm("¿Reiniciar votos para la demo?")) {
+                votes = { chirimoya: 0, maracuya: 0, guanabana: 0 };
+                renderVotes();
+            }
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("¡Gracias! Tu mensaje ha sido enviado. 🌱");
+            e.target.reset();
+        }
+
+        window.onload = () => {
+            renderVotes();
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
